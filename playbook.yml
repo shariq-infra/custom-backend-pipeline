@@ -1,0 +1,13 @@
+---
+- name: Audit Local Container Sandbox
+  hosts: localhost
+  tasks:
+    - name: Verify Docker Daemon Status
+      ansible.builtin.command: docker info
+      register: docker_check
+      changed_when: false
+
+    - name: Print Automation Success Message
+      ansible.builtin.debug:
+        msg: "Success! Ansible successfully verified that our Ubuntu Linux Container Runtime is healthy."
+      when: docker_check.rc == 0
