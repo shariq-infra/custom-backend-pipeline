@@ -1,0 +1,27 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python Runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Basic Code Syntax Check
+        run: |
+          python -m py_compile app.py
+          echo "Application compilation and syntax verification passed successfully!"
+
+      - name: Build Docker Container Image
+        run: |
+          docker build -t custom-backend-api:${{ github.sha }} .
+          echo "Docker image compiled successfully using Git SHA identifier."
