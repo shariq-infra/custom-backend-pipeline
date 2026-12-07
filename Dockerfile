@@ -1,16 +1,17 @@
-FROM alpine:3.20
+FROM python:3.12-alpine
 
-# Install Python 3 and remove package cache to keep image size small
-RUN apk add --no-cache python3
-
-# Set the working directory inside the container
+# Set the working directory
 WORKDIR /app
 
-# Copy our app.py from our Mac into the container's working directory
-COPY app.py /app/
+# Copy the requirements file and install dependencies FIRST
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Expose port 8080 to match our application configuration
-EXPOSE 8080
+# Copy your actual application code
+COPY app.py .
 
-# Command to execute when the container starts
-CMD ["python3", "app.py"]
+# Expose both the API port and the Metrics port
+EXPOSE 8080 8000
+
+# Boot the application
+CMD ["python", "app.py"]

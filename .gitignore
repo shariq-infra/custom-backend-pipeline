@@ -1,3 +1,6 @@
 .DS_Store
 *.log
 .ansible/
+
+.venv/
+grafana_data/
